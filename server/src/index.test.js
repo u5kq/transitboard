@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { once } from "node:events";
 
 const port = 18_000 + Math.floor(Math.random() * 10_000);
 const host = "127.0.0.1";
@@ -11,7 +10,17 @@ const child = spawn(process.execPath, ["src/index.js"], {
   stdio: ["ignore", "pipe", "pipe"],
 });
 
-await once(child.stdout, "data");
+let ready = false;
+for (let attempt = 0; attempt < 50; attempt += 1) {
+  if (child.exitCode !== null) throw new Error("API server exited before becoming ready.");
+  try {
+    const response = await fetch("http://" + host + ":" + port + "/health");
+    if (response.ok) { ready = true; break; }
+  } catch {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+}
+if (!ready) { child.kill("SIGTERM"); throw new Error("API server did not become ready within five seconds."); }
 
 test("health endpoint reports disconnected providers without claiming live data", async () => {
   const response = await fetch(`http://${host}:${port}/health`);

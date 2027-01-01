@@ -56,3 +56,13 @@ All real-time status, schedule, vehicle position, fare, gate and platform inform
 - Identified ODPT as a multi-network candidate for participating rail, bus, airline, and passenger-ship operators; API access requires developer registration and an issued key.
 - Documented network-by-network coverage unknowns, access conditions, integration order, and stop conditions in `docs/provider-research.md`.
 - No API credentials, external datasets, or live feeds have been added.
+
+
+## STEP 09 — TRAIN module interface foundation
+
+- Replaced the generic Train overview with a dedicated railway workspace in `assets/js/train.js`.
+- Added six screen tabs: Overview, Lines, Stations, Timetable, Operations, and Trains.
+- Added responsive desktop/mobile layouts, railway dashboard hierarchy, module navigation, station/line search form shells, timetable filters, status vocabulary, and explicit data-availability messaging.
+- Connected the Train module script before the main app renderer.
+- All railway data controls remain unavailable until a licensed and verified provider is connected. No fictional lines, stations, departure times, train positions, or operational statuses are displayed.
+- This milestone completes the first UI foundation only; it does not mean the Train data integration or production validation is complete.

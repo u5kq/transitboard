@@ -21,9 +21,9 @@ The interface combines a restrained black-and-white visual system, split-flap de
 
 ## Project status
 
-**STEP 07 — Provider research**
+**STEP 08 — Backend foundation**
 
-The responsive application shell includes all 12 planned sections, desktop and mobile navigation, local category search, theme and clock preferences, a reusable provider-neutral search engine, a five-network search filter, and a canonical transport-data contract with record/envelope validation and a provider-adapter registry. Architecture and source-evaluation documentation are in `docs/`. No live station, stop, route, schedule, or operational dataset is connected yet; the interface does not fabricate transport information.
+The responsive application shell includes all 12 planned sections, desktop and mobile navigation, local category search, theme and clock preferences, a reusable provider-neutral search engine, a five-network search filter, and a canonical transport-data contract with record/envelope validation and a provider-adapter registry. A separate Node.js API foundation now provides health and search endpoints, explicit disconnected states, origin allowlisting, basic rate limiting, and endpoint tests. Architecture, provider research, and backend API documentation are in `docs/`. No live station, stop, route, schedule, or operational dataset is connected yet; the interface does not fabricate transport information.
 
 ## Planned sections
 
@@ -44,12 +44,14 @@ The responsive application shell includes all 12 planned sections, desktop and m
 
 - HTML, CSS, JavaScript
 - GitHub Pages for the static frontend preview
-- A server-side integration layer for protected API credentials and data normalization when live feeds are added
+- A separate Node.js API service for protected credentials and data normalization when live feeds are added
 - GTFS / GTFS-Realtime and provider-specific APIs, subject to availability and licensing
 
 ## Run locally
 
 Open `index.html` in a modern browser, or serve the repository directory with a local static HTTP server.
+
+To run and test the backend locally, see [docs/backend-api.md](docs/backend-api.md).
 
 ## Credits
 

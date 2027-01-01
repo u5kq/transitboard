@@ -18,7 +18,9 @@ const cache = new Map();
 const CACHE_LIMIT = 200;
 
 function cacheKey(resource, params) {
-  return resource + ":" + [...params.entries()].sort(([a], [b]) => a.localeCompare(b))
+  const safeParams = new URLSearchParams(params);
+  safeParams.delete("acl:consumerKey");
+  return resource + ":" + [...safeParams.entries()].sort(([a], [b]) => a.localeCompare(b))
     .map(([key, value]) => key + "=" + value).join("&");
 }
 
@@ -80,7 +82,7 @@ export async function getODPTResource(resource, filters = {}) {
   const cached = cache.get(cacheId);
   if (cached && cached.expiresAt > now) {
     const data = q ? cached.data.filter((item) => JSON.stringify(item).toLocaleLowerCase("ja-JP").includes(q)) : cached.data;
-    return { status: "connected", data, meta: { provider: SOURCE, updatedAt: cached.fetchedAt, cached: true } };
+    return { status: "connected", data, meta: { provider: SOURCE, fetchedAt: cached.fetchedAt, cached: true } };
   }
 
   try {
@@ -108,7 +110,7 @@ export async function getODPTResource(resource, filters = {}) {
     pruneCache(now);
     cache.set(cacheId, { data, fetchedAt, expiresAt: now + CACHE_TTLS[resource] });
     const filtered = q ? data.filter((item) => JSON.stringify(item).toLocaleLowerCase("ja-JP").includes(q)) : data;
-    return { status: "connected", data: filtered, meta: { provider: SOURCE, updatedAt: fetchedAt, cached: false } };
+    return { status: "connected", data: filtered, meta: { provider: SOURCE, fetchedAt, cached: false } };
   } catch (error) {
     return {
       status: "unavailable",

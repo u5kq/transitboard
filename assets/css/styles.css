@@ -89,3 +89,22 @@
 .provider-links{display:flex;flex-wrap:wrap;gap:14px}
 .provider-links a{font-size:10px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.operator-station-list{grid-template-columns:repeat(2,minmax(0,1fr))}.bus-provider-grid{grid-template-columns:1fr}.bus-provider-card>p{min-height:0}.operator-expansion{padding:16px}}
+
+/* PDF timetable import — local text extraction and explicit review */
+.pdf-import-panel{margin:22px 0;padding:22px;border:1px solid var(--line);background:var(--soft)}
+.pdf-import-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.pdf-import-head h3{font-size:17px;margin:0;letter-spacing:-.4px}
+.pdf-import-head p:last-child{font-size:10px;line-height:1.8;color:var(--muted);margin:7px 0 0}
+.pdf-file-label{display:grid;gap:9px;padding:17px;border:1px dashed var(--muted);background:var(--paper);font-size:11px;cursor:pointer}
+.pdf-file-label input{font:11px var(--sans);max-width:100%}
+.pdf-meta-grid{margin-top:14px}
+.pdf-import-status{margin-top:13px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);font-size:11px;line-height:1.8}
+.pdf-review{margin-top:14px;padding:16px;border:1px solid var(--line);background:var(--paper)}
+.pdf-review>strong{font-size:12px}
+.pdf-review>p{font-size:10px;line-height:1.9;color:var(--muted)}
+.pdf-time-candidates{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pdf-time-candidates span{padding:7px 9px;border:1px solid var(--line);font:11px var(--mono)}
+.pdf-review details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:10px}
+.pdf-review summary{cursor:pointer}
+.pdf-review pre{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.7 var(--mono);color:var(--muted)}
+@media(max-width:700px){.pdf-import-panel{padding:15px}.pdf-import-head{flex-direction:column}.pdf-file-label input{width:100%}}

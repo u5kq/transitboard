@@ -21,9 +21,9 @@ The interface combines a restrained black-and-white visual system, split-flap de
 
 ## Project status
 
-**STEP 12 — Railway data integration foundation**
+**STEP 13 — JR Nambu Line static timetable interface**
 
-The responsive application shell includes all 12 planned sections, desktop and mobile navigation, local category search, theme and clock preferences, a reusable provider-neutral search engine, a five-network search filter, and a canonical transport-data contract with record/envelope validation and a provider-adapter registry. A separate Node.js API now includes a server-side ODPT railway adapter foundation for station/railway masters, station timetables, train positions, and train information, with fixed upstream resource allowlists, per-data-type caching, timeouts, input validation, and explicit disconnected/unavailable states. The ODPT key is server-only. No key is configured, no operator dataset has been approved, and no live railway data is connected yet. See `docs/provider-research.md` and `docs/backend-api.md`.
+The responsive application shell includes all 12 planned sections, desktop and mobile navigation, local category search, theme and clock preferences, a reusable provider-neutral search engine, a five-network search filter, and a canonical transport-data contract with record/envelope validation and a provider-adapter registry. A separate Node.js API now includes a server-side ODPT railway adapter foundation for station/railway masters, station timetables, train positions, and train information, with fixed upstream resource allowlists, per-data-type caching, timeouts, input validation, and explicit disconnected/unavailable states. The ODPT key is server-only. No key is configured, no operator dataset has been approved, and no live railway data is connected yet. The TRAIN timetable view now includes a 26-station JR Nambu Line selector for direction and weekday/holiday type, plus a link to JR East official timetables. Actual timetable values are intentionally not copied or redistributed until the ODPT Challenge 2026 limited-license conditions and current data availability are verified. See `docs/nambu-timetable.md`, `docs/provider-research.md`, and `docs/backend-api.md`.
 
 ## Planned sections
 

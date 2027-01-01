@@ -33,7 +33,23 @@ function board(){return `<section class="train-board-view"><header class="train-
 function render(){const nav=tabs.map(([id,label])=>`<button class="train-tab ${active===id?"is-active":""}" data-train-tab="${id}" aria-current="${active===id?"page":"false"}">${label}</button>`).join("");return `<div class="train-workspace">${large?`<div class="train-toolbar train-board-toolbar"><button class="train-large-toggle" data-train-large aria-pressed="true">通常画面に戻る　×</button></div><div class="train-screen">${board()}</div>`:`<div class="train-toolbar"><div class="train-tabs" role="tablist" aria-label="鉄道情報メニュー">${nav}</div><button class="train-large-toggle" data-train-large aria-pressed="false">大画面の発車案内 ↗</button></div><div class="train-screen" role="tabpanel">${screens[active]()}</div>`}</div>`;}
 function updateClock(){const d=new Date(),date=document.querySelector("#train-board-date"),time=document.querySelector("#train-board-time");if(date)date.textContent=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).format(d);if(time)time.textContent=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(d);}
 document.addEventListener("click",e=>{const tab=e.target.closest("[data-train-tab]");if(tab){active=tab.dataset.trainTab;const host=document.querySelector("#page-view");if(host&&location.hash==="#train")host.innerHTML=render();updateClock();return;}if(e.target.closest("[data-train-large]")){large=!large;document.documentElement.classList.toggle("train-large-mode",large);const host=document.querySelector("#page-view");if(host&&location.hash==="#train")host.innerHTML=render();updateClock();}});
-document.addEventListener("change",e=>{if(!["nambu-station","nambu-direction","nambu-calendar"].includes(e.target.id))return;const station=document.querySelector("#nambu-station")?.value||"川崎";const direction=document.querySelector("#nambu-direction")?.value==="toward-kawasaki"?"川崎方面":"立川方面";const calendar=document.querySelector("#nambu-calendar")?.value==="weekend"?"土曜・休日":"平日";const summary=document.querySelector("#nambu-selection strong");if(summary)summary.textContent=station+"駅 ／ "+direction+" ／ "+calendar;});
+document.addEventListener("change",e=>{
+if(!["nambu-station","nambu-direction","nambu-calendar"].includes(e.target.id))return;
+const stationSelect=document.querySelector("#nambu-station");
+const directionSelect=document.querySelector("#nambu-direction");
+const station=stationSelect?.value||"川崎";
+const stationIndex=nambuStations.indexOf(station);
+const towardTachikawa=directionSelect?.querySelector('option[value="toward-tachikawa"]');
+const towardKawasaki=directionSelect?.querySelector('option[value="toward-kawasaki"]');
+if(towardTachikawa)towardTachikawa.disabled=stationIndex===nambuStations.length-1;
+if(towardKawasaki)towardKawasaki.disabled=stationIndex===0;
+if(stationIndex===0&&directionSelect)directionSelect.value="toward-tachikawa";
+if(stationIndex===nambuStations.length-1&&directionSelect)directionSelect.value="toward-kawasaki";
+const direction=directionSelect?.value==="toward-kawasaki"?"川崎方面":"立川方面";
+const calendar=document.querySelector("#nambu-calendar")?.value==="weekend"?"土曜・休日":"平日";
+const summary=document.querySelector("#nambu-selection strong");
+if(summary)summary.textContent=station+"駅 ／ "+direction+" ／ "+calendar;
+});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&large){large=false;document.documentElement.classList.remove("train-large-mode");const host=document.querySelector("#page-view");if(host&&location.hash==="#train")host.innerHTML=render();}});
 window.setInterval(updateClock,1000);
 window.TransitTrain=Object.freeze({render});

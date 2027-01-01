@@ -7,6 +7,7 @@ const API_VERSION = "v1";
 const MAX_QUERY_LENGTH = 100;
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 60;
+const MAX_RATE_LIMIT_ENTRIES = 10_000;
 const ALLOWED_ORIGINS = new Set(
   (process.env.CORS_ORIGINS || "")
     .split(",")
@@ -50,9 +51,16 @@ function isRateLimited(request) {
   // configured trusted reverse proxy.
   const ip = request.socket.remoteAddress || "unknown";
   const now = Date.now();
+  for (const [knownIp, entry] of requestsByIp) {
+    if (now - entry.startedAt >= RATE_WINDOW_MS) requestsByIp.delete(knownIp);
+  }
   const current = requestsByIp.get(ip);
 
   if (!current || now - current.startedAt >= RATE_WINDOW_MS) {
+    if (!current && requestsByIp.size >= MAX_RATE_LIMIT_ENTRIES) {
+      const oldestIp = requestsByIp.keys().next().value;
+      if (oldestIp !== undefined) requestsByIp.delete(oldestIp);
+    }
     requestsByIp.set(ip, { startedAt: now, count: 1 });
     return false;
   }

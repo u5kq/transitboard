@@ -46,3 +46,24 @@
 .train-board-view{min-height:calc(100vh - 180px);padding:clamp(22px,4vw,58px);background:#090b0e;color:#f5f7fa;display:flex;flex-direction:column;border:1px solid #272b31}.train-board-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:2px solid #3b4149;padding-bottom:25px}.train-board-top p{font:clamp(9px,1vw,13px) var(--mono);letter-spacing:1.5px;color:#9da7b4}.train-board-top h1{font-size:clamp(30px,5vw,64px);letter-spacing:.04em;margin:10px 0 0}.train-board-clock{text-align:right;display:grid;gap:8px}.train-board-clock span{font-size:clamp(10px,1vw,14px);color:#aab3bf}.train-board-clock strong{font:clamp(30px,5vw,62px) var(--mono);letter-spacing:2px;color:#f5f7fa;font-variant-numeric:tabular-nums}.train-board-columns{display:grid;grid-template-columns:1fr 2fr 1.2fr .7fr 1.3fr;gap:12px;padding:18px 14px;background:#1b2027;color:#c5ced9;font-size:clamp(11px,1.2vw,16px);font-weight:600;letter-spacing:.08em;margin-top:20px}.train-board-empty{flex:1;min-height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;border-bottom:1px solid #343b44}.train-board-empty>span{font-size:clamp(18px,2.4vw,30px);font-weight:700;letter-spacing:.08em;color:#f0c36a}.train-board-empty p{font-size:clamp(11px,1.2vw,15px);line-height:2;color:#aab3bf}.train-board-view footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:17px;font-size:clamp(9px,.9vw,12px);color:#8793a1}.train-large-mode body{background:#090b0e}.train-large-mode .sidebar,.train-large-mode .topbar,.train-large-mode .footer,.train-large-mode .mobile-nav{display:none!important}.train-large-mode .main-content{margin:0;padding:0;max-width:none;width:100%;min-height:100vh}.train-large-mode #page-view{min-height:100vh}.train-large-mode .train-workspace{padding:0;min-height:100vh}.train-large-mode .train-toolbar{position:fixed;z-index:20;top:12px;right:16px}.train-large-mode .train-tabs{display:none}.train-large-mode .train-large-toggle{background:#252b33;border-color:#5a6572;color:#fff;opacity:.18}.train-large-mode .train-large-toggle:hover,.train-large-mode .train-large-toggle:focus{opacity:1}.train-large-mode .train-screen{padding:0}.train-large-mode .train-board-view{min-height:100vh;border:0;padding:clamp(25px,5vw,76px)}.train-large-mode .train-board-empty{min-height:50vh}
 @media(max-width:700px){.train-toolbar{align-items:stretch;flex-direction:column}.train-large-toggle{width:100%}.train-board-view{min-height:calc(100vh - 210px);padding:18px}.train-board-top{align-items:flex-start;flex-direction:column}.train-board-clock{text-align:left}.train-board-columns{grid-template-columns:.9fr 1.5fr 1fr .6fr;gap:6px;padding:13px 8px;font-size:9px}.train-board-columns span:last-child{display:none}.train-board-view footer{flex-direction:column;gap:7px}.train-large-mode .train-board-columns{grid-template-columns:.9fr 1.5fr 1fr .6fr}.train-large-mode .train-board-view{padding:18px}}
 @media(prefers-reduced-motion:reduce){.train-large-toggle{transition:none}}
+
+
+/* JR Nambu Line timetable selection */
+.nambu-scope{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);background:var(--soft);margin-bottom:16px}
+.nambu-scope-mark{display:grid;place-items:center;min-width:66px;height:48px;border:1px solid var(--ink);font:11px var(--mono);letter-spacing:.4px}
+.nambu-scope>div{flex:1;min-width:0}
+.nambu-scope strong{font-size:14px}
+.nambu-scope p,.nambu-source-row p,.nambu-selection p{font-size:10px;line-height:1.8;color:var(--muted);margin:5px 0 0}
+.nambu-selector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.nambu-selector-grid label{display:grid;gap:8px;font:9px var(--mono);letter-spacing:.5px;color:var(--muted)}
+.nambu-selector-grid select{width:100%;min-width:0;padding:13px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:12px var(--sans);border-radius:0}
+.nambu-selection{padding:16px;border-left:3px solid var(--ink);background:var(--soft);margin-bottom:16px}
+.nambu-selection .eyebrow{display:block;font-size:8px;margin-bottom:7px}
+.nambu-selection strong{font-size:13px}
+.nambu-data-state{min-height:150px;margin-bottom:16px}
+.nambu-source-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;border:1px solid var(--line)}
+.nambu-source-row>div{min-width:0}
+.nambu-source-row .eyebrow{display:block;font-size:8px;margin-bottom:5px}
+.nambu-source-row strong{font-size:12px}
+.nambu-source-link{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:700px){.nambu-selector-grid{grid-template-columns:1fr}.nambu-scope{align-items:flex-start;flex-wrap:wrap}.nambu-scope .train-status{margin-left:auto}.nambu-source-row{align-items:stretch;flex-direction:column}.nambu-source-link{width:100%;box-sizing:border-box}}

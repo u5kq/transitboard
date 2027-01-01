@@ -38,3 +38,12 @@ All real-time status, schedule, vehicle position, fare, gate and platform inform
 - Removed the previous duplicate category-search listener so one search engine owns result rendering.
 - Added responsive styling for the filter control and retained explicit no-data messaging.
 - No station, stop, airport, port, route, timetable, or live-status records have been added. Search results must not imply that live data is available.
+
+
+## STEP 06 — Data architecture foundation
+
+- Added `docs/architecture.md` describing the static frontend, future server-side integration layer, provider adapters, normalized contract, freshness, and deployment boundaries.
+- Added `docs/data-source-matrix.md` as a provider research checklist for all five networks. It intentionally makes no claim that a candidate feed is available or licensed.
+- Added `assets/js/data/transport-data.js` with supported network/type/status vocabularies, record and response-envelope validation, and a provider adapter registry.
+- Loaded the data foundation module before the app scripts.
+- No providers are registered and no live feed is connected. The module returns an explicit disconnected state until a provider adapter is implemented and configured.

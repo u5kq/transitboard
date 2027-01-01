@@ -21,7 +21,7 @@ The interface combines a restrained black-and-white visual system, split-flap de
 
 ## Project status
 
-**STEP 06 — Data architecture foundation**
+**STEP 07 — Provider research**
 
 The responsive application shell includes all 12 planned sections, desktop and mobile navigation, local category search, theme and clock preferences, a reusable provider-neutral search engine, a five-network search filter, and a canonical transport-data contract with record/envelope validation and a provider-adapter registry. Architecture and source-evaluation documentation are in `docs/`. No live station, stop, route, schedule, or operational dataset is connected yet; the interface does not fabricate transport information.
 

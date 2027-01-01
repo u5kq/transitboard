@@ -21,9 +21,9 @@ The interface combines a restrained black-and-white visual system, split-flap de
 
 ## Project status
 
-**Phase 01 — Foundation / UI preview**
+**Phase 02 — Design system & frontend structure**
 
-The initial responsive application shell is in place. The local Japan Standard Time clock works in the browser. Live transportation data is **not connected yet**; the departure board intentionally shows a data-connection-pending state rather than fabricated service information.
+The responsive application shell now includes all 12 planned sections with hash-based navigation, shared page layouts, transport modules, search and route-planning previews, a map placeholder, departure-board layout, favorites and settings screens. The local Japan Standard Time clock works in the browser. Live transportation data is **not connected yet**; screens clearly identify pending data rather than displaying fabricated service information.
 
 ## Planned sections
 

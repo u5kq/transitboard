@@ -108,3 +108,9 @@
 .pdf-review summary{cursor:pointer}
 .pdf-review pre{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.7 var(--mono);color:var(--muted)}
 @media(max-width:700px){.pdf-import-panel{padding:15px}.pdf-import-head{flex-direction:column}.pdf-file-label input{width:100%}}
+
+/* Structured local PDF timetable preview */
+.pdf-time-candidates{display:grid;gap:0}
+.pdf-time-candidates .pdf-time-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
+.pdf-time-candidates .pdf-time-row>strong{font:600 11px var(--mono);padding:6px 0}
+.pdf-time-candidates .pdf-time-row>span{padding:6px 0;border:0;font:11px/1.8 var(--mono);overflow-wrap:anywhere}

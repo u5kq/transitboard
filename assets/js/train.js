@@ -22,19 +22,47 @@ return panel("JR南武線｜時刻表","今回は南武線本線のみ。南武�
 '<label>方面<select id="nambu-direction"><option value="toward-tachikawa">立川方面</option><option value="toward-kawasaki">川崎方面</option></select></label>'+
 '<label>運転日<select id="nambu-calendar"><option value="weekday">平日</option><option value="weekend">土曜・休日</option></select></label></div>'+
 '<div class="nambu-selection" id="nambu-selection" aria-live="polite"><span class="eyebrow">SELECTED TIMETABLE</span><strong>川崎駅 ／ 立川方面 ／ 平日</strong><p>選択条件を確認できます。時刻データは利用条件確認後に接続します。</p></div>'+
-'<div class="train-empty nambu-data-state"><span class="train-empty-mark">—</span><strong>TransitBoard内の時刻表データは準備中です</strong><p>南武線の対象データは公開カタログで確認できましたが、現在確認できるものは「公共交通オープンデータチャレンジ限定ライセンス」の対象です。利用条件と提供期間を確認するまで、時刻データの取り込み・再配信は行いません。</p><span class="train-mono">DATA: NOT YET AUTHORIZED / NO TIMETABLE VALUES SHOWN</span></div>'+
+'<div class="nambu-data-state" id="nambu-timetable-results" aria-live="polite"><div class="train-empty"><span class="train-empty-mark">—</span><strong>ローカル時刻表データを確認しています</strong><p>外部APIには接続せず、リポジトリ内の時刻表ファイルだけを読み込みます。</p><span class="train-mono">SOURCE: LOCAL JSON / REALTIME: OFF</span></div></div>'+
 '<div class="nambu-source-row"><div><span class="eyebrow">OFFICIAL REFERENCE</span><strong>JR東日本 公式時刻表</strong><p>最新の時刻はJR東日本の公式ページで確認してください。</p></div><a class="train-action nambu-source-link" href="https://timetables.jreast.co.jp/" target="_blank" rel="noopener noreferrer">公式時刻表を開く ↗</a></div>')+
 '<p class="train-footnote">表示予定：発車時刻・行先・列車種別・平日／土休日。時刻表の改正日、情報提供元、データ取得日を表示し、古いデータは明確に警告します。リアルタイム情報とは混在させません。</p>';
 }
 function operations(){return panel("運行情報","遅延・運転見合わせ・運休・平常など、事業者発表に基づく情報です。",'<div class="train-status-legend"><span>● 平常</span><span>● 遅延</span><span>● 運転見合わせ</span><span>● 運休</span><span>● 情報不明</span></div>'+pending("運行情報"))+'<p class="train-footnote">情報不明は「平常」を意味しません。対象路線、発表時刻、取得時刻、情報提供元を区別します。</p>';}
 function trains(){return panel("列車情報","列車番号・列車種別・行先・現在位置・到着予測を確認します。",'<div class="train-filter"><label>列車番号・列車名<input placeholder="列車名または番号" disabled></label><label>路線<select disabled><option>路線を選択</option></select></label><label>運行状態<select disabled><option>すべて</option></select></label></div>'+pending("列車・位置情報"))+'<p class="train-footnote">列車位置・到着予測は対応事業者が提供する場合のみ表示します。位置情報の更新間隔と精度も明示します。</p>';}
+async function loadNambuTimetable(){
+const host=document.querySelector("#nambu-timetable-results");
+if(!host)return;
+try{
+const response=await fetch("assets/data/nambu-timetable.json",{cache:"no-store"});
+if(!response.ok)throw new Error("local timetable file unavailable");
+const data=await response.json();
+if(data?.schemaVersion!==1||data?.line?.id!=="JR-NAMBU"||!Array.isArray(data?.stations)||!Array.isArray(data?.services))throw new Error("invalid timetable structure");
+const selectedStation=document.querySelector("#nambu-station")?.value||"川崎";
+const direction=document.querySelector("#nambu-direction")?.value||"toward-tachikawa";
+const calendar=document.querySelector("#nambu-calendar")?.value||"weekday";
+const station=data.stations.find(item=>item.name===selectedStation);
+const services=data.services.filter(item=>item.stationId===station?.id&&item.direction===direction&&item.calendar===calendar);
+if(!data.metadata?.redistributionAllowed||!data.metadata?.license||services.length===0){
+host.innerHTML='<div class="train-empty"><span class="train-empty-mark">—</span><strong>時刻表データはまだ登録されていません</strong><p>利用許諾を確認したデータが登録されるまで、発車時刻は表示しません。未確認の時刻や推測値を案内に使うことはありません。</p><span class="train-mono">DATA: NOT AUTHORIZED OR NOT AVAILABLE</span></div>';
+return;
+}
+const rows=services.filter(item=>typeof item.departure==="string"&&/^([01]\\d|2[0-3]):[0-5]\\d$/.test(item.departure)).sort((a,b)=>a.departure.localeCompare(b.departure));
+if(rows.length!==services.length)throw new Error("invalid departure value");
+const table=document.createElement("table");table.className="nambu-timetable-table";
+const head=document.createElement("thead");head.innerHTML="<tr><th>発車時刻</th><th>行先</th><th>種別</th></tr>";table.append(head);
+const body=document.createElement("tbody");
+for(const item of rows){const tr=document.createElement("tr");for(const value of [item.departure,item.destination,item.trainType||"—"]){const td=document.createElement("td");td.textContent=value;tr.append(td);}body.append(tr);}
+table.append(body);
+const note=document.createElement("p");note.className="train-footnote";note.textContent="出典："+data.metadata.source+" ／ ライセンス："+data.metadata.license+" ／ 基準日："+data.metadata.effectiveFrom;
+host.replaceChildren(table,note);
+}catch(error){host.innerHTML='<div class="train-empty"><strong>時刻表データを安全に読み込めませんでした</strong><p>データ形式またはファイルを確認してください。時刻は表示していません。</p><span class="train-mono">DATA: VALIDATION FAILED</span></div>';}
+}
 const screens={overview,lines,stations,timetable,operations,trains};
 function board(){return `<section class="train-board-view"><header class="train-board-top"><div><p>TRANSITBOARD　／　鉄道発車案内</p><h1>発車案内</h1></div><div class="train-board-clock"><span id="train-board-date">----年--月--日</span><strong id="train-board-time">--:--:--</strong></div></header><div class="train-board-columns"><span>発車時刻</span><span>行先</span><span>列車種別</span><span>番線</span><span>運行情報</span></div><div class="train-board-empty"><span>運行データ未接続</span><p>実際の発車情報を取得できていません。<br>現在、列車・時刻・番線は表示していません。</p></div><footer><span>情報提供元：未接続</span><span>情報の更新：未取得</span><span>情報不明 ≠ 平常運転</span></footer></section>`;}
-function render(){const nav=tabs.map(([id,label])=>`<button class="train-tab ${active===id?"is-active":""}" data-train-tab="${id}" aria-current="${active===id?"page":"false"}">${label}</button>`).join("");return `<div class="train-workspace">${large?`<div class="train-toolbar train-board-toolbar"><button class="train-large-toggle" data-train-large aria-pressed="true">通常画面に戻る　×</button></div><div class="train-screen">${board()}</div>`:`<div class="train-toolbar"><div class="train-tabs" role="tablist" aria-label="鉄道情報メニュー">${nav}</div><button class="train-large-toggle" data-train-large aria-pressed="false">大画面の発車案内 ↗</button></div><div class="train-screen" role="tabpanel">${screens[active]()}</div>`}</div>`;}
+function render(){if(active==="timetable")queueMicrotask(loadNambuTimetable);const nav=tabs.map(([id,label])=>`<button class="train-tab ${active===id?"is-active":""}" data-train-tab="${id}" aria-current="${active===id?"page":"false"}">${label}</button>`).join("");return `<div class="train-workspace">${large?`<div class="train-toolbar train-board-toolbar"><button class="train-large-toggle" data-train-large aria-pressed="true">通常画面に戻る　×</button></div><div class="train-screen">${board()}</div>`:`<div class="train-toolbar"><div class="train-tabs" role="tablist" aria-label="鉄道情報メニュー">${nav}</div><button class="train-large-toggle" data-train-large aria-pressed="false">大画面の発車案内 ↗</button></div><div class="train-screen" role="tabpanel">${screens[active]()}</div>`}</div>`;}
 function updateClock(){const d=new Date(),date=document.querySelector("#train-board-date"),time=document.querySelector("#train-board-time");if(date)date.textContent=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).format(d);if(time)time.textContent=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(d);}
 document.addEventListener("click",e=>{const tab=e.target.closest("[data-train-tab]");if(tab){active=tab.dataset.trainTab;const host=document.querySelector("#page-view");if(host&&location.hash==="#train")host.innerHTML=render();updateClock();return;}if(e.target.closest("[data-train-large]")){large=!large;document.documentElement.classList.toggle("train-large-mode",large);const host=document.querySelector("#page-view");if(host&&location.hash==="#train")host.innerHTML=render();updateClock();}});
 document.addEventListener("change",e=>{
-if(!["nambu-station","nambu-direction","nambu-calendar"].includes(e.target.id))return;
+if(!["nambu-station","nambu-direction","nambu-calendar"].includes(e.target.id))return;loadNambuTimetable();
 const stationSelect=document.querySelector("#nambu-station");
 const directionSelect=document.querySelector("#nambu-direction");
 const station=stationSelect?.value||"川崎";

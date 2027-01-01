@@ -74,3 +74,18 @@
 .nambu-timetable-table th{background:var(--soft);font-size:9px;color:var(--muted);letter-spacing:.08em}
 .nambu-timetable-table td:first-child{font:600 18px var(--mono);letter-spacing:.02em}
 @media(max-width:520px){.nambu-timetable-table th,.nambu-timetable-table td{padding:11px 9px}.nambu-timetable-table td:first-child{font-size:16px}}
+
+/* Operator expansion: Tokyu Den-en-toshi Line and bus providers */
+.operator-expansion{margin-top:34px;padding:22px;border:1px solid var(--line);background:var(--paper)}
+.operator-expansion-head h3{font-size:21px;letter-spacing:-.8px;margin:0 0 5px}
+.operator-expansion-head p{font-size:11px;color:var(--muted);margin:0}
+.operator-station-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:18px 0}
+.operator-station-list span{padding:9px 10px;background:var(--soft);font-size:10px;color:var(--ink)}
+.bus-provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bus-provider-card{padding:22px;border:1px solid var(--line);background:var(--paper)}
+.bus-provider-card h3{font-size:22px;letter-spacing:-.8px;margin:18px 0 10px}
+.bus-provider-card>p{font-size:11px;line-height:1.9;color:var(--muted);min-height:82px}
+.provider-state{margin:18px 0 14px;padding:10px;background:var(--soft);font-size:10px;color:var(--muted)}
+.provider-links{display:flex;flex-wrap:wrap;gap:14px}
+.provider-links a{font-size:10px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.operator-station-list{grid-template-columns:repeat(2,minmax(0,1fr))}.bus-provider-grid{grid-template-columns:1fr}.bus-provider-card>p{min-height:0}.operator-expansion{padding:16px}}

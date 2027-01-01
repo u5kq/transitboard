@@ -66,3 +66,13 @@ All real-time status, schedule, vehicle position, fare, gate and platform inform
 - Connected the Train module script before the main app renderer.
 - All railway data controls remain unavailable until a licensed and verified provider is connected. No fictional lines, stations, departure times, train positions, or operational statuses are displayed.
 - This milestone completes the first UI foundation only; it does not mean the Train data integration or production validation is complete.
+
+
+## STEP 10 — Japanese railway interface and large departure-board mode
+
+- Replaced visible English labels in the dedicated TRAIN module with Japanese labels, including navigation, dashboard metrics, search controls, status legend, empty states, and information notes.
+- Added a dedicated large-screen departure-board view with a high-contrast dark display, large digital clock, and columns for departure time, destination, train type, platform, and operational information.
+- Added a toggle to enter and leave large-screen mode; Escape also exits the mode.
+- The board shows an explicit data-not-connected state and does not invent departure rows, platform numbers, or operational status.
+- The clock is local Japan time; it is a display clock, not a train departure estimate.
+- Full-screen mode is a browser-page presentation mode, not a guarantee of operating-system kiosk lock or true fullscreen permission.

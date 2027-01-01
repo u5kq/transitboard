@@ -61,7 +61,7 @@ function isRateLimited(request) {
   return current.count > RATE_LIMIT;
 }
 
-function handleRequest(request, response) {
+async function handleRequest(request, response) {
   if (!applyCors(request, response)) {
     sendJson(response, 403, {
       status: "error",
@@ -84,7 +84,16 @@ function handleRequest(request, response) {
     return;
   }
 
-  const url = new URL(request.url || "/", `http://${request.headers.host || "localhost"}`);
+  let url;
+  try {
+    url = new URL(request.url || "/", "http://localhost");
+  } catch {
+    sendJson(response, 400, {
+      status: "error",
+      error: { code: "INVALID_URL", message: "The request URL is invalid." },
+    });
+    return;
+  }
 
   if (request.method !== "GET") {
     sendJson(response, 405, {
@@ -179,7 +188,18 @@ function handleRequest(request, response) {
   });
 }
 
-const server = createServer(handleRequest);
+const server = createServer((request, response) => {
+  handleRequest(request, response).catch(() => {
+    if (!response.headersSent) {
+      sendJson(response, 500, {
+        status: "error",
+        error: { code: "INTERNAL_ERROR", message: "An internal server error occurred." },
+      });
+    } else {
+      response.destroy();
+    }
+  });
+});
 server.requestTimeout = 10_000;
 server.headersTimeout = 12_000;
 

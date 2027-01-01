@@ -84,3 +84,13 @@ All real-time status, schedule, vehicle position, fare, gate and platform inform
 - The large display retains the explicit unavailable-data state, source label, update label, and Japan-time clock.
 - The return control restores the previously selected Train subpage; Escape also exits the large-display mode.
 - This remains a browser-page presentation mode. Actual train rows will only appear after a verified provider integration.
+
+
+## STEP 12 — TRAIN provider integration foundation
+
+- Added a server-side ODPT adapter for station master, railway master, station timetable, train position, and train information resources.
+- Added read-only railway API endpoints with strict resource allowlisting, filter length validation, required station validation for timetable lookups, upstream timeouts, and bounded per-resource cache windows.
+- Added an environment-only `ODPT_CONSUMER_KEY`; the browser and static GitHub Pages assets never receive the credential.
+- Missing credentials return `disconnected`; upstream failures return `unavailable` or `error`. No unavailable or unknown state is converted to normal operation.
+- Added API tests for disconnected behavior and request validation. Tests have not yet been executed in this environment.
+- No provider key, selected operator feed, live data, or public backend deployment is configured. Frontend-to-API integration remains pending deployment and dataset/terms validation.

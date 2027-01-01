@@ -1,73 +1,37 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101010">
-  <meta name="description" content="TransitBoard — あらゆる移動情報を、ひとつのプラットフォームへ。">
-  <title>TransitBoard. — MOVE WITHOUT LIMITS.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/app.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111">
+<meta name="description" content="TransitBoard — 移動のすべてを、ひとつに。">
+<title>TransitBoard. — MOVE WITHOUT LIMITS.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css"><script src="assets/js/app.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="メインナビゲーション">
-      <a class="brand" href="#home" aria-label="TransitBoard ホーム"><span class="brand-mark">T.</span><span>TransitBoard<span class="brand-period">.</span></span></a>
-      <p class="nav-caption">WORKSPACE</p>
-      <nav class="primary-nav">
-        <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span>Overview</a>
-        <a class="nav-link" href="#search"><span class="nav-icon">⌕</span>Search</a>
-        <a class="nav-link" href="#board"><span class="nav-icon">▤</span>Departure board</a>
-        <a class="nav-link" href="#map"><span class="nav-icon">◎</span>Network map</a>
-        <a class="nav-link" href="#favorites"><span class="nav-icon">☆</span>Favorites</a>
-      </nav>
-      <p class="nav-caption transport-caption">TRANSPORT</p>
-      <nav class="primary-nav">
-        <a class="nav-link" href="#train"><span class="transport-dot"></span>Train</a>
-        <a class="nav-link" href="#bus"><span class="transport-dot"></span>Bus</a>
-        <a class="nav-link" href="#shinkansen"><span class="transport-dot"></span>Shinkansen</a>
-        <a class="nav-link" href="#flight"><span class="transport-dot"></span>Flight</a>
-        <a class="nav-link" href="#marine"><span class="transport-dot"></span>Marine</a>
-      </nav>
-      <div class="sidebar-bottom"><a class="nav-link" href="#settings"><span class="nav-icon">⚙</span>Settings</a><span class="version">FOLIO. PROJECT / 2027</span></div>
-    </aside>
-
-    <main id="home" class="main-content">
-      <header class="topbar">
-        <div class="breadcrumb">WORKSPACE <span>/</span> OVERVIEW</div>
-        <div class="topbar-actions"><span class="live-indicator"><i></i> DATA CONNECTION PENDING</span><button class="icon-button" aria-label="通知">♧</button><button class="avatar" aria-label="アカウント">F</button></div>
-      </header>
-
-      <section class="page-intro">
-        <div><p class="eyebrow">GLOBAL TRANSPORTATION INFORMATION</p><h1>Move without<br><span>limits.</span></h1><p class="intro-copy">移動のすべてを、ひとつに。</p></div>
-        <div class="clock-panel"><span class="eyebrow">LOCAL TIME · JST</span><time id="local-clock">--:--:--</time><span id="local-date">---- / -- / --</span></div>
-      </section>
-
-      <section class="section-block" aria-labelledby="transport-heading">
-        <div class="section-heading"><div><p class="eyebrow">ONE PLATFORM, FIVE NETWORKS</p><h2 id="transport-heading">Transport networks</h2></div><span class="section-index">01 — 05</span></div>
-        <div class="transport-grid">
-          <a class="transport-card" href="#train"><span class="card-number">01 / RAIL</span><span class="transport-symbol">↗</span><h3>Train</h3><p>鉄道・在来線</p><span class="card-arrow">↗</span></a>
-          <a class="transport-card" href="#bus"><span class="card-number">02 / ROAD</span><span class="transport-symbol">⇢</span><h3>Bus</h3><p>路線バス・高速バス</p><span class="card-arrow">↗</span></a>
-          <a class="transport-card" href="#shinkansen"><span class="card-number">03 / HIGH SPEED</span><span class="transport-symbol">»</span><h3>Shinkansen</h3><p>新幹線</p><span class="card-arrow">↗</span></a>
-          <a class="transport-card" href="#flight"><span class="card-number">04 / AVIATION</span><span class="transport-symbol">✳</span><h3>Flight</h3><p>航空便</p><span class="card-arrow">↗</span></a>
-          <a class="transport-card" href="#marine"><span class="card-number">05 / MARITIME</span><span class="transport-symbol">≋</span><h3>Marine</h3><p>船舶・フェリー</p><span class="card-arrow">↗</span></a>
-        </div>
-      </section>
-
-      <section class="section-block board-section" id="board" aria-labelledby="board-heading">
-        <div class="section-heading"><div><p class="eyebrow">DEPARTURE INFORMATION</p><h2 id="board-heading">Departure board</h2></div><span class="board-tag">PREVIEW / NO LIVE DATA</span></div>
-        <div class="board-panel">
-          <div class="board-header"><span>STATUS</span><span>NETWORK</span><span>DESTINATION</span><span>DEPARTURE</span><span>INFORMATION</span></div>
-          <div class="board-empty"><span class="empty-symbol">—</span><strong>データ接続準備中</strong><p>運行情報の提供元と接続すると、発着情報がここに表示されます。</p><span class="mono-note">LIVE DATA WILL APPEAR HERE</span></div>
-        </div>
-      </section>
-
-      <section class="notice-panel"><span class="notice-icon">i</span><div><strong>情報の正確性について</strong><p>現在はデザイン・画面構成のプレビューです。実際の運行情報はまだ取得していません。データ接続後は提供元と最終更新時刻を明示します。</p></div></section>
-      <footer class="footer"><span>© folio. | TransitBoard</span><span>MOVE WITHOUT LIMITS.</span></footer>
-    </main>
-  </div>
-</body>
-</html>
+<div class="app-shell">
+<aside class="sidebar" aria-label="メインナビゲーション">
+<a class="brand" href="#home"><span class="brand-mark">T.</span><span>TransitBoard<span class="brand-period">.</span></span></a>
+<p class="nav-caption">WORKSPACE</p><nav class="primary-nav">
+<a class="nav-link active" href="#home"><span class="nav-icon">⌂</span>Overview</a>
+<a class="nav-link" href="#search"><span class="nav-icon">⌕</span>Search</a>
+<a class="nav-link" href="#route"><span class="nav-icon">⇄</span>Route planner</a>
+<a class="nav-link" href="#map"><span class="nav-icon">◎</span>Network map</a>
+<a class="nav-link" href="#board"><span class="nav-icon">▤</span>Departure board</a>
+<a class="nav-link" href="#favorites"><span class="nav-icon">☆</span>Favorites</a>
+</nav>
+<p class="nav-caption transport-caption">TRANSPORT</p><nav class="primary-nav">
+<a class="nav-link" href="#train"><span class="transport-dot"></span>Train</a>
+<a class="nav-link" href="#bus"><span class="transport-dot"></span>Bus</a>
+<a class="nav-link" href="#shinkansen"><span class="transport-dot"></span>Shinkansen</a>
+<a class="nav-link" href="#flight"><span class="transport-dot"></span>Flight</a>
+<a class="nav-link" href="#marine"><span class="transport-dot"></span>Marine</a>
+</nav>
+<div class="sidebar-bottom"><a class="nav-link" href="#settings"><span class="nav-icon">⚙</span>Settings</a><span class="version">FOLIO. PROJECT / 2027</span></div>
+</aside>
+<main class="main-content">
+<header class="topbar"><div class="breadcrumb" id="breadcrumb">WORKSPACE <span>/</span> OVERVIEW</div><div class="topbar-actions"><span class="live-indicator"><i></i> DATA CONNECTION PENDING</span><button class="avatar" aria-label="TransitBoard">T</button></div></header>
+<div id="page-view" aria-live="polite"></div>
+<footer class="footer"><span>© folio. | TransitBoard</span><span>MOVE WITHOUT LIMITS.</span></footer>
+</main></div>
+</body></html>

@@ -19,3 +19,12 @@ The frontend shell contains these 12 sections. Navigation uses URL hashes so eac
 
 ## Interaction milestone (STEP 03)\n- Mobile bottom navigation is available for the five primary destinations.\n- Search matches the five built-in transport categories locally; it does not search live stations, trips or departures.\n- Dark theme and 12/24-hour clock preference are saved in the current browser.\n- No live operational data is fabricated.\n\n## Data integration boundary
 All real-time status, schedule, vehicle position, fare, gate and platform information must come from a suitable licensed provider. The UI must show source attribution and last-updated time after integration. Until then, use explicit pending or unavailable states.
+
+
+## STEP 04 — Search foundation
+
+- Added `assets/js/search-engine.js` as a reusable, provider-neutral search layer.
+- Added Unicode normalization, whitespace/separator-insensitive matching, network filtering support, and safe rendering of provider-supplied text.
+- Defined a canonical record shape for stations, stops, airports, ports, routes, and services.
+- The place/service dataset remains empty until a suitable source is selected and its coverage and licensing are reviewed.
+- Search results distinguish network-category shortcuts from actual provider-backed place/service records.

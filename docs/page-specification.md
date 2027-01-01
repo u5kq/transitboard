@@ -5,7 +5,7 @@ The frontend shell contains these 12 sections. Navigation uses URL hashes so eac
 | # | Route | Purpose | Current state |
 |---|---|---|---|
 | 01 | #home | Global transport overview | UI preview |
-| 02 | #search | Cross-network search | Search input UI; no search data |
+| 02 | #search | Cross-network search | Local matching for five transport categories; live station and service data not connected |
 | 03 | #route | Multi-modal route planner | Form UI; no route calculation |
 | 04 | #train | Railway information | Module overview; no live feed |
 | 05 | #bus | Bus information | Module overview; no live feed |
@@ -15,7 +15,7 @@ The frontend shell contains these 12 sections. Navigation uses URL hashes so eac
 | 09 | #map | Network map | Map placeholder; provider not configured |
 | 10 | #board | Departure board | Board layout; no live feed |
 | 11 | #favorites | Saved networks and places | Empty state; persistence not implemented |
-| 12 | #settings | Language, time and theme preferences | Controls are visual previews |
+| 12 | #settings | Language, time and theme preferences | Theme and 12/24-hour clock preferences persist locally; language and notification settings remain previews |
 
-## Data integration boundary
+## Interaction milestone (STEP 03)\n- Mobile bottom navigation is available for the five primary destinations.\n- Search matches the five built-in transport categories locally; it does not search live stations, trips or departures.\n- Dark theme and 12/24-hour clock preference are saved in the current browser.\n- No live operational data is fabricated.\n\n## Data integration boundary
 All real-time status, schedule, vehicle position, fare, gate and platform information must come from a suitable licensed provider. The UI must show source attribution and last-updated time after integration. Until then, use explicit pending or unavailable states.

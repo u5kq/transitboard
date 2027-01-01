@@ -5,7 +5,7 @@ The frontend shell contains these 12 sections. Navigation uses URL hashes so eac
 | # | Route | Purpose | Current state |
 |---|---|---|---|
 | 01 | #home | Global transport overview | UI preview |
-| 02 | #search | Cross-network search | Local matching for five transport categories; live station and service data not connected |
+| 02 | #search | Cross-network search | Keyword search with five-network filter; place and service dataset not connected |
 | 03 | #route | Multi-modal route planner | Form UI; no route calculation |
 | 04 | #train | Railway information | Module overview; no live feed |
 | 05 | #bus | Bus information | Module overview; no live feed |
@@ -28,3 +28,13 @@ All real-time status, schedule, vehicle position, fare, gate and platform inform
 - Defined a canonical record shape for stations, stops, airports, ports, routes, and services.
 - The place/service dataset remains empty until a suitable source is selected and its coverage and licensing are reviewed.
 - Search results distinguish network-category shortcuts from actual provider-backed place/service records.
+
+
+## STEP 05 — Search interface integration
+
+- Connected the search page to the reusable provider-neutral search engine.
+- Added a five-network filter (all, Train, Bus, Shinkansen, Flight, Marine).
+- Search results update as the user types and when the network filter changes; form submission is also supported.
+- Removed the previous duplicate category-search listener so one search engine owns result rendering.
+- Added responsive styling for the filter control and retained explicit no-data messaging.
+- No station, stop, airport, port, route, timetable, or live-status records have been added. Search results must not imply that live data is available.

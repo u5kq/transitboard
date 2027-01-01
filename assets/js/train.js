@@ -45,7 +45,7 @@ if(!data.metadata?.redistributionAllowed||!data.metadata?.license||services.leng
 host.innerHTML='<div class="train-empty"><span class="train-empty-mark">—</span><strong>時刻表データはまだ登録されていません</strong><p>利用許諾を確認したデータが登録されるまで、発車時刻は表示しません。未確認の時刻や推測値を案内に使うことはありません。</p><span class="train-mono">DATA: NOT AUTHORIZED OR NOT AVAILABLE</span></div>';
 return;
 }
-const rows=services.filter(item=>typeof item.departure==="string"&&/^([01]\\d|2[0-3]):[0-5]\\d$/.test(item.departure)).sort((a,b)=>a.departure.localeCompare(b.departure));
+const rows=services.filter(item=>typeof item.departure==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(item.departure)).sort((a,b)=>a.departure.localeCompare(b.departure));
 if(rows.length!==services.length)throw new Error("invalid departure value");
 const table=document.createElement("table");table.className="nambu-timetable-table";
 const head=document.createElement("thead");head.innerHTML="<tr><th>発車時刻</th><th>行先</th><th>種別</th></tr>";table.append(head);

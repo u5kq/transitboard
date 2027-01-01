@@ -1,0 +1,26 @@
+(() => {
+  "use strict";
+  const tabs = [
+    ["overview","OVERVIEW","概要"],["lines","LINES","路線"],["stations","STATIONS","駅"],["timetable","TIMETABLE","時刻表"],["operations","OPERATIONS","運行情報"],["trains","TRAINS","列車"]
+  ];
+  let active = "overview";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pending = (kind) => `<div class="train-empty"><span class="train-empty-mark">—</span><strong>${kind}データは未接続です</strong><p>鉄道事業者・データ提供元との接続後に、確認済みの情報を表示します。<br>現在、実際の路線・駅・列車・時刻表・運行状況は取得していません。</p><span class="train-mono">SOURCE: NOT CONFIGURED · STATUS: UNKNOWN</span></div>`;
+  const panel = (title, desc, body) => `<section class="train-panel"><div class="train-panel-head"><div><p class="eyebrow">TRAIN / MODULE</p><h2>${title}</h2><p>${desc}</p></div><span class="train-status">NOT CONNECTED</span></div>${body}</section>`;
+  function overview(){return `
+    <div class="train-hero"><div><p class="eyebrow">TRANSITBOARD / RAIL NETWORK</p><h1>TRAIN<span>.</span></h1><p>鉄道の情報を、ひとつの画面に。</p><div class="train-hero-meta"><span>RAILWAY CONTROL CENTER</span><span>JAPAN / DATA PENDING</span></div></div><div class="train-hero-side"><span class="train-big-symbol">↗</span><strong>RAIL<br>NETWORK</strong><small>LINES · STATIONS · SERVICES</small></div></div>
+    <div class="train-metric-grid"><article><span>REGISTERED LINES</span><strong>—</strong><small>路線データ未接続</small></article><article><span>STATIONS</span><strong>—</strong><small>駅データ未接続</small></article><article><span>LIVE SERVICES</span><strong>—</strong><small>列車データ未接続</small></article><article><span>NETWORK STATUS</span><strong class="unknown">UNKNOWN</strong><small>正常運行とは判定していません</small></article></div>
+    ${panel("運行状況","事業者・路線ごとの運行状態と更新時刻を表示します。",pending("運行状況"))}
+    <div class="train-two-col">${panel("路線を探す","路線名・事業者名から探します。",'<button class="train-action" data-train-tab="lines">路線一覧へ ↗</button>')}${panel("駅を探す","駅名・読み・路線から探します。",'<button class="train-action" data-train-tab="stations">駅検索へ ↗</button>')}</div>
+    ${panel("発車案内","駅を選択すると方面別の発車情報を表示します。",'<button class="train-action" data-train-tab="timetable">時刻表・発車案内へ ↗</button>')}
+    <div class="train-disclaimer"><strong>DATA INTEGRITY</strong><p>運行情報・時刻・列車位置は未接続です。情報がない状態を「平常運転」と表示することはありません。データ接続後は提供元、対象範囲、最終更新時刻を併記します。</p></div>`;}
+  function lines(){return panel("路線一覧","鉄道事業者・路線名・路線記号・運行エリアで探せるようにします。",'<div class="train-filter"><label>路線名・事業者名<input type="search" placeholder="例：路線名で検索" disabled></label><label>エリア<select disabled><option>すべてのエリア</option></select></label><label>運行状態<select disabled><option>すべて</option><option>平常</option><option>遅延</option><option>運休</option></select></label></div>'+pending("路線一覧"))+`<p class="train-footnote">路線一覧・路線記号・事業者の掲載範囲は、採用データソースの収録状況と利用条件を確認してから確定します。</p>`;}
+  function stations(){return panel("駅検索","駅名・よみがな・路線名・駅コードで検索します。",'<div class="train-searchbox"><label for="train-station-query">STATION SEARCH</label><div><input id="train-station-query" type="search" placeholder="駅名・よみがな・駅コード" disabled><button disabled>検索</button></div></div>'+pending("駅・駅構内情報"))+`<div class="train-info-grid"><article><b>駅基本情報</b><p>駅名・読み・駅コード・所在地</p></article><article><b>乗り入れ路線</b><p>路線・方面・隣接駅</p></article><article><b>駅設備</b><p>バリアフリー等、提供元が公開する情報</p></article></div>`;}
+  function timetable(){return panel("時刻表・発車案内","駅・方面・曜日・日付を指定して確認します。",'<div class="train-filter"><label>駅<input placeholder="駅名を選択" disabled></label><label>方面<select disabled><option>方面を選択</option></select></label><label>日付<input type="date" disabled></label><label>種別<select disabled><option>すべての列車</option></select></label></div>'+pending("時刻表・発車案内"))+`<p class="train-footnote">時刻表（計画情報）とリアルタイムの発車予測は別データとして表示し、予定時刻・予測時刻を混同しません。</p>`;}
+  function operations(){return panel("運行情報","遅延・運転見合わせ・運休・平常など、事業者発表に基づく情報です。",'<div class="train-status-legend"><span>● NORMAL / 平常</span><span>● DELAY / 遅延</span><span>● SUSPENDED / 見合わせ</span><span>● CANCELLED / 運休</span><span>● UNKNOWN / 不明</span></div>'+pending("運行情報"))+`<p class="train-footnote">UNKNOWNは「平常」を意味しません。対象路線、発表時刻、データ取得時刻、情報提供元を必ず区別します。</p>`;}
+  function trains(){return panel("列車情報","列車番号・列車種別・行先・現在位置・到着予測を確認します。",'<div class="train-filter"><label>列車番号・列車名<input placeholder="列車名または番号" disabled></label><label>路線<select disabled><option>路線を選択</option></select></label><label>状態<select disabled><option>すべて</option></select></label></div>'+pending("列車・位置情報"))+`<p class="train-footnote">列車位置・到着予測は対応事業者が提供する場合のみ表示します。位置情報の更新間隔と精度も明示します。</p>`;}
+  const screens={overview,lines,stations,timetable,operations,trains};
+  function render(){const nav=tabs.map(([id,en,ja])=>`<button class="train-tab ${active===id?"is-active":""}" data-train-tab="${id}" aria-current="${active===id?"page":"false"}"><span>${en}</span><small>${ja}</small></button>`).join("");return `<div class="train-workspace"><div class="train-tabs" role="tablist" aria-label="鉄道情報メニュー">${nav}</div><div class="train-screen" role="tabpanel">${screens[active]()}</div></div>`;}
+  document.addEventListener("click",e=>{const button=e.target.closest("[data-train-tab]");if(!button)return;active=button.dataset.trainTab;if(!screens[active])return;const host=document.querySelector("#page-view");if(host&&location.hash==="#train")host.innerHTML=render();});
+  window.TransitTrain=Object.freeze({render});
+})();

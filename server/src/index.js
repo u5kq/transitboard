@@ -1,3 +1,4 @@
+import { getODPTResource, getODPTProviderState } from "./providers/odpt.js";
 import { createServer } from "node:http";
 
 const HOST = process.env.HOST || "127.0.0.1";
@@ -98,7 +99,7 @@ function handleRequest(request, response) {
       status: "ok",
       service: "transitboard-api",
       apiVersion: API_VERSION,
-      providers: { connected: 0, state: "disconnected" },
+      providers: { connected: 0, odpt: getODPTProviderState(), state: getODPTProviderState() },
       timestamp: new Date().toISOString(),
     });
     return;
@@ -135,6 +136,39 @@ function handleRequest(request, response) {
         updatedAt: null,
         message: "No transport data provider is connected yet.",
       },
+    });
+    return;
+  }
+
+  const trainMatch = url.pathname.match(/^\/api\/v1\/train\/(stations|railways|timetable|trains|status)$/);
+  if (trainMatch) {
+    const resource = trainMatch[1];
+    const filters = {
+      q: url.searchParams.get("q") || "",
+      operator: url.searchParams.get("operator") || "",
+      railway: url.searchParams.get("railway") || "",
+      station: url.searchParams.get("station") || "",
+      calendar: url.searchParams.get("calendar") || "",
+    };
+    if (Object.values(filters).some((value) => value.length > 200)) {
+      sendJson(response, 400, {
+        status: "error",
+        error: { code: "FILTER_TOO_LONG", message: "Search filters must be 200 characters or fewer." },
+      });
+      return;
+    }
+    if (resource === "timetable" && !filters.station) {
+      sendJson(response, 400, {
+        status: "error",
+        error: { code: "STATION_REQUIRED", message: "A station identifier is required for timetable lookup." },
+      });
+      return;
+    }
+    const result = await getODPTResource(resource, filters);
+    const statusCode = result.status === "error" ? 502 : result.status === "unavailable" ? 503 : 200;
+    sendJson(response, statusCode, {
+      ...result,
+      query: { resource, ...filters },
     });
     return;
   }

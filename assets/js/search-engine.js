@@ -109,8 +109,7 @@
   document.addEventListener("submit", (event) => {
     if (event.target.id === "transit-search-form") {
       event.preventDefault();
-      const input = event.target.querySelector("#global-search");
-      render(input?.value, document.querySelector("#search-results"));
+      renderCurrentSearch();
     }
   });
 })();

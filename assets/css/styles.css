@@ -67,3 +67,10 @@
 .nambu-source-row strong{font-size:12px}
 .nambu-source-link{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:700px){.nambu-selector-grid{grid-template-columns:1fr}.nambu-scope{align-items:flex-start;flex-wrap:wrap}.nambu-scope .train-status{margin-left:auto}.nambu-source-row{align-items:stretch;flex-direction:column}.nambu-source-link{width:100%;box-sizing:border-box}}
+
+/* Local JR Nambu timetable table */
+.nambu-timetable-table{width:100%;border-collapse:collapse;margin:12px 0;background:var(--paper);font-variant-numeric:tabular-nums}
+.nambu-timetable-table th,.nambu-timetable-table td{padding:13px 15px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}
+.nambu-timetable-table th{background:var(--soft);font-size:9px;color:var(--muted);letter-spacing:.08em}
+.nambu-timetable-table td:first-child{font:600 18px var(--mono);letter-spacing:.02em}
+@media(max-width:520px){.nambu-timetable-table th,.nambu-timetable-table td{padding:11px 9px}.nambu-timetable-table td:first-child{font-size:16px}}

@@ -30,7 +30,11 @@ return panel("JR南武線｜時刻表","今回は南武線本線のみ。南武�
 function operations(){return panel("運行情報","遅延・運転見合わせ・運休・平常など、事業者発表に基づく情報です。",'<div class="train-status-legend"><span>● 平常</span><span>● 遅延</span><span>● 運転見合わせ</span><span>● 運休</span><span>● 情報不明</span></div>'+pending("運行情報"))+'<p class="train-footnote">情報不明は「平常」を意味しません。対象路線、発表時刻、取得時刻、情報提供元を区別します。</p>';}
 function trains(){return panel("列車情報","列車番号・列車種別・行先・現在位置・到着予測を確認します。",'<div class="train-filter"><label>列車番号・列車名<input placeholder="列車名または番号" disabled></label><label>路線<select disabled><option>路線を選択</option></select></label><label>運行状態<select disabled><option>すべて</option></select></label></div>'+pending("列車・位置情報"))+'<p class="train-footnote">列車位置・到着予測は対応事業者が提供する場合のみ表示します。位置情報の更新間隔と精度も明示します。</p>';}
 function currentCalendar(){const d=new Date();const day=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",weekday:"short"}).format(d);return day==="Sat"||day==="Sun"?"weekend":"weekday";}
-function parsePdfTimes(text){const matches=[...text.matchAll(/(?<!\d)([0-2]?\d)[:：]([0-5]\d)(?!\d)/g)];const seen=new Set();return matches.map(m=>String(Number(m[1])).padStart(2,"0")+":"+m[2]).filter(t=>{if(seen.has(t))return false;seen.add(t);return true;}).sort((a,b)=>a.localeCompare(b));}
+function parsePdfRows(items){
+const rows=[];
+for(const item of items){const y=Number(item.transform?.[5]);if(!Number.isFinite(y)||!item.str?.trim())continue;let row=rows.find(entry=>Math.abs(entry.y-y)<=3);if(!row){row={y,items:[]};rows.push(row);}row.items.push({x:Number(item.transform?.[4])||0,text:item.str.trim()});}
+return rows.map(row=>{row.items.sort((a,b)=>a.x-b.x);const text=row.items.map(item=>item.text).join(" ");const hourMatch=text.match(/(?:^|\\s)([0-2]?\\d)(?:\\s|$)/);const minuteMatches=[...text.matchAll(/(?:^|\\s)([0-5]\\d)(?=\\s|$)/g)].map(match=>match[1]);return {hour:hourMatch?Number(hourMatch[1]):null,minutes:[...new Set(minuteMatches)],text};}).filter(row=>row.hour!==null&&row.minutes.length).sort((a,b)=>a.hour-b.hour);
+}
 async function importTimetablePdf(file){
 const status=document.querySelector("#pdf-import-status"),preview=document.querySelector("#pdf-import-preview");
 if(!status||!preview)return;
@@ -46,26 +50,26 @@ window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax
 const task=window.pdfjsLib.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,useSystemFonts:false});
 const pdf=await task.promise;
 if(pdf.numPages>100)throw new Error("ページ数が上限（100ページ）を超えています。");
-let fullText="";
+let fullText="",pageRows=[];
 for(let n=1;n<=pdf.numPages;n++){
 const page=await pdf.getPage(n),content=await page.getTextContent();
 const items=content.items.filter(x=>typeof x.str==="string"&&x.str.trim());
 fullText+="\n"+items.map(x=>x.str).join(" ");
+pageRows.push(...parsePdfRows(items));
 }
 if(fullText.trim().length<20)throw new Error("文字情報を十分に取得できません。画像だけのPDFには対応していません。");
-const times=parsePdfTimes(fullText);
-if(!times.length)throw new Error("時刻表らしい時刻を検出できませんでした。");
+if(!pageRows.length)throw new Error("時刻表の行構造を検出できませんでした。文字情報の抽出結果を確認してください。");
 const station=document.querySelector("#pdf-station")?.value||"川崎";
 const direction=document.querySelector("#pdf-direction")?.value||"toward-tachikawa";
 const selected=document.querySelector("#pdf-calendar")?.value||"auto";
 const calendar=selected==="auto"?currentCalendar():selected;
 const label=calendar==="weekday"?"平日":"土曜・休日";
-status.textContent="解析完了："+pdf.numPages+"ページ／時刻候補 "+times.length+"件。曜日区分："+label+"（"+(selected==="auto"?"端末日付から自動選択":"手動選択")+"）";
+status.textContent="解析完了："+pdf.numPages+"ページ／時刻表らしい行 "+pageRows.length+"行。曜日区分："+label+"（"+(selected==="auto"?"端末日付から自動選択":"手動選択")+"）";
 const wrap=document.createElement("div");wrap.className="pdf-review";
 const title=document.createElement("strong");title.textContent=station+"駅・"+(direction==="toward-tachikawa"?"立川方面":"川崎方面")+"・"+label+"候補";
 const warning=document.createElement("p");warning.textContent="以下はPDFから抽出した時刻候補です。列・行先・方面の対応は自動確定していません。原本と照合し、確認できたものだけ利用してください。";
 const list=document.createElement("div");list.className="pdf-time-candidates";
-for(const t of times){const chip=document.createElement("span");chip.textContent=t;list.append(chip);}
+for(const row of pageRows){const line=document.createElement("div");line.className="pdf-time-row";const hour=document.createElement("strong");hour.textContent=String(row.hour)+"時";const times=document.createElement("span");times.textContent=row.minutes.map(minute=>String(row.hour).padStart(2,"0")+":"+minute).join("　");line.append(hour,times);list.append(line);}
 const raw=document.createElement("details");const summary=document.createElement("summary");summary.textContent="抽出したPDF文字情報を確認";const pre=document.createElement("pre");pre.textContent=fullText.slice(0,30000);raw.append(summary,pre);
 wrap.append(title,warning,list,raw);preview.replaceChildren(wrap);
 }catch(error){status.textContent="解析できませんでした："+error.message;preview.replaceChildren();}

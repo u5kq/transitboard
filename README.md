@@ -21,9 +21,9 @@ The interface combines a restrained black-and-white visual system, split-flap de
 
 ## Project status
 
-**Phase 02 — Design system & frontend structure**
+**STEP 04 — Search foundation**
 
-The responsive application shell now includes all 12 planned sections with hash-based navigation, shared page layouts, transport modules, search and route-planning previews, a map placeholder, departure-board layout, favorites and settings screens. The local Japan Standard Time clock works in the browser. Live transportation data is **not connected yet**; screens clearly identify pending data rather than displaying fabricated service information.
+The responsive application shell includes all 12 planned sections, desktop and mobile navigation, local category search, theme and clock preferences, and a reusable provider-neutral search engine foundation. Search records follow a documented canonical schema. No live station, stop, route, schedule, or operational dataset is connected yet; the interface does not fabricate transport information.
 
 ## Planned sections
 

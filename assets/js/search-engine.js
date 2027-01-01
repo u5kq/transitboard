@@ -59,9 +59,9 @@
     })[char]);
   }
 
-  function render(query, target) {
+  function render(query, target, options = {}) {
     if (!target) return;
-    const result = search(query);
+    const result = search(query, options);
     if (!normalize(query)) {
       target.innerHTML = '<span class="result-hint">駅名・停留所名・空港名・港名・路線名などを入力してください。</span>';
       return;
@@ -93,8 +93,18 @@
   }
 
   window.TransitSearch = Object.freeze({ search, setDataset, render, normalize });
+  function renderCurrentSearch() {
+    const input = document.querySelector("#global-search");
+    const target = document.querySelector("#search-results");
+    const filter = document.querySelector("#search-network");
+    if (input && target) render(input.value, target, { network: filter?.value || "all" });
+  }
+
   document.addEventListener("input", (event) => {
-    if (event.target.id === "global-search") render(event.target.value, document.querySelector("#search-results"));
+    if (event.target.id === "global-search") renderCurrentSearch();
+  });
+  document.addEventListener("change", (event) => {
+    if (event.target.id === "search-network") renderCurrentSearch();
   });
   document.addEventListener("submit", (event) => {
     if (event.target.id === "transit-search-form") {

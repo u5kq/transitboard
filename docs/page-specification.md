@@ -47,3 +47,12 @@ All real-time status, schedule, vehicle position, fare, gate and platform inform
 - Added `assets/js/data/transport-data.js` with supported network/type/status vocabularies, record and response-envelope validation, and a provider adapter registry.
 - Loaded the data foundation module before the app scripts.
 - No providers are registered and no live feed is connected. The module returns an explicit disconnected state until a provider adapter is implemented and configured.
+
+
+## STEP 07 — Initial provider research
+
+- Reviewed the official GTFS / GTFS Realtime overview, GTFS-JP format guidance, the MLIT GTFS-JP v4 page, and ODPT overview/developer documentation.
+- Identified GTFS-JP static feeds and matching GTFS Realtime feeds as the preferred standards-based bus integration path where an operator publishes them.
+- Identified ODPT as a multi-network candidate for participating rail, bus, airline, and passenger-ship operators; API access requires developer registration and an issued key.
+- Documented network-by-network coverage unknowns, access conditions, integration order, and stop conditions in `docs/provider-research.md`.
+- No API credentials, external datasets, or live feeds have been added.

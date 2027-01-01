@@ -45,10 +45,9 @@ function applyCors(request, response) {
 }
 
 function isRateLimited(request) {
-  const forwardedFor = request.headers["x-forwarded-for"];
-  const ip = typeof forwardedFor === "string"
-    ? forwardedFor.split(",")[0].trim()
-    : request.socket.remoteAddress || "unknown";
+  // Do not trust client-supplied X-Forwarded-For without an explicitly
+  // configured trusted reverse proxy.
+  const ip = request.socket.remoteAddress || "unknown";
   const now = Date.now();
   const current = requestsByIp.get(ip);
 

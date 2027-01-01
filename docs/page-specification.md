@@ -7,7 +7,7 @@ The frontend shell contains these 12 sections. Navigation uses URL hashes so eac
 | 01 | #home | Global transport overview | UI preview |
 | 02 | #search | Cross-network search | Keyword search with five-network filter; place and service dataset not connected |
 | 03 | #route | Multi-modal route planner | Form UI; no route calculation |
-| 04 | #train | Railway information | Module overview; no live feed |
+| 04 | #train | 鉄道情報 | 日本語の6画面構成・大画面発車案内を実装。実データ未接続 |
 | 05 | #bus | Bus information | Module overview; no live feed |
 | 06 | #shinkansen | Shinkansen information | Module overview; no live feed |
 | 07 | #flight | Flight information | Module overview; no live feed |
@@ -76,3 +76,11 @@ All real-time status, schedule, vehicle position, fare, gate and platform inform
 - The board shows an explicit data-not-connected state and does not invent departure rows, platform numbers, or operational status.
 - The clock is local Japan time; it is a display clock, not a train departure estimate.
 - Full-screen mode is a browser-page presentation mode, not a guarantee of operating-system kiosk lock or true fullscreen permission.
+
+
+## STEP 11 — Large departure-board rendering correction
+
+- Connected the large-display toggle to the dedicated departure-board renderer. Entering large-display mode now actually replaces the current Train subpage with the departure-board layout.
+- The large display retains the explicit unavailable-data state, source label, update label, and Japan-time clock.
+- The return control restores the previously selected Train subpage; Escape also exits the large-display mode.
+- This remains a browser-page presentation mode. Actual train rows will only appear after a verified provider integration.

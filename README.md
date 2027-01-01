@@ -21,9 +21,9 @@ The interface combines a restrained black-and-white visual system, split-flap de
 
 ## Project status
 
-**STEP 04 — Search foundation**
+**STEP 05 — Search interface integration**
 
-The responsive application shell includes all 12 planned sections, desktop and mobile navigation, local category search, theme and clock preferences, and a reusable provider-neutral search engine foundation. Search records follow a documented canonical schema. No live station, stop, route, schedule, or operational dataset is connected yet; the interface does not fabricate transport information.
+The responsive application shell includes all 12 planned sections, desktop and mobile navigation, local category search, theme and clock preferences, a reusable provider-neutral search engine, and a five-network search filter with live local UI updates. Search records follow a documented canonical schema. No live station, stop, route, schedule, or operational dataset is connected yet; the interface does not fabricate transport information.
 
 ## Planned sections
 

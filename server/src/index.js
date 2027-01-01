@@ -1,0 +1,168 @@
+import { createServer } from "node:http";
+
+const HOST = process.env.HOST || "127.0.0.1";
+const PORT = Number.parseInt(process.env.PORT || "8787", 10);
+const API_VERSION = "v1";
+const MAX_QUERY_LENGTH = 100;
+const RATE_WINDOW_MS = 60_000;
+const RATE_LIMIT = 60;
+const ALLOWED_ORIGINS = new Set(
+  (process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+);
+
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  throw new Error("PORT must be an integer between 1 and 65535.");
+}
+if (ALLOWED_ORIGINS.has("*")) {
+  throw new Error("Wildcard CORS is not allowed. Configure exact origins.");
+}
+
+const requestsByIp = new Map();
+
+function sendJson(response, statusCode, payload, extraHeaders = {}) {
+  response.writeHead(statusCode, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    ...extraHeaders,
+  });
+  response.end(JSON.stringify(payload));
+}
+
+function applyCors(request, response) {
+  const origin = request.headers.origin;
+  if (!origin) return true;
+  if (!ALLOWED_ORIGINS.has(origin)) return false;
+
+  response.setHeader("Access-Control-Allow-Origin", origin);
+  response.setHeader("Vary", "Origin");
+  response.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  response.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  return true;
+}
+
+function isRateLimited(request) {
+  const forwardedFor = request.headers["x-forwarded-for"];
+  const ip = typeof forwardedFor === "string"
+    ? forwardedFor.split(",")[0].trim()
+    : request.socket.remoteAddress || "unknown";
+  const now = Date.now();
+  const current = requestsByIp.get(ip);
+
+  if (!current || now - current.startedAt >= RATE_WINDOW_MS) {
+    requestsByIp.set(ip, { startedAt: now, count: 1 });
+    return false;
+  }
+
+  current.count += 1;
+  return current.count > RATE_LIMIT;
+}
+
+function handleRequest(request, response) {
+  if (!applyCors(request, response)) {
+    sendJson(response, 403, {
+      status: "error",
+      error: { code: "ORIGIN_NOT_ALLOWED", message: "This origin is not allowed." },
+    });
+    return;
+  }
+
+  if (request.method === "OPTIONS") {
+    response.writeHead(204);
+    response.end();
+    return;
+  }
+
+  if (isRateLimited(request)) {
+    sendJson(response, 429, {
+      status: "error",
+      error: { code: "RATE_LIMITED", message: "Too many requests. Try again shortly." },
+    }, { "Retry-After": "60" });
+    return;
+  }
+
+  const url = new URL(request.url || "/", `http://${request.headers.host || "localhost"}`);
+
+  if (request.method !== "GET") {
+    sendJson(response, 405, {
+      status: "error",
+      error: { code: "METHOD_NOT_ALLOWED", message: "Only GET and OPTIONS are supported." },
+    }, { Allow: "GET, OPTIONS" });
+    return;
+  }
+
+  if (url.pathname === "/health") {
+    sendJson(response, 200, {
+      status: "ok",
+      service: "transitboard-api",
+      apiVersion: API_VERSION,
+      providers: { connected: 0, state: "disconnected" },
+      timestamp: new Date().toISOString(),
+    });
+    return;
+  }
+
+  if (url.pathname === `/api/${API_VERSION}/search`) {
+    const keyword = (url.searchParams.get("q") || "").trim();
+    const network = (url.searchParams.get("network") || "all").toLowerCase();
+    const allowedNetworks = new Set(["all", "train", "bus", "shinkansen", "flight", "marine"]);
+
+    if (keyword.length > MAX_QUERY_LENGTH) {
+      sendJson(response, 400, {
+        status: "error",
+        error: { code: "QUERY_TOO_LONG", message: `q must be ${MAX_QUERY_LENGTH} characters or fewer.` },
+      });
+      return;
+    }
+    if (!allowedNetworks.has(network)) {
+      sendJson(response, 400, {
+        status: "error",
+        error: { code: "INVALID_NETWORK", message: "The network filter is not supported." },
+      });
+      return;
+    }
+
+    // No provider is registered yet. Never fabricate transport records.
+    sendJson(response, 200, {
+      status: "disconnected",
+      query: { keyword, network },
+      data: [],
+      meta: {
+        count: 0,
+        provider: null,
+        updatedAt: null,
+        message: "No transport data provider is connected yet.",
+      },
+    });
+    return;
+  }
+
+  sendJson(response, 404, {
+    status: "error",
+    error: { code: "NOT_FOUND", message: "The requested endpoint does not exist." },
+  });
+}
+
+const server = createServer(handleRequest);
+server.requestTimeout = 10_000;
+server.headersTimeout = 12_000;
+
+server.listen(PORT, HOST, () => {
+  console.log(`TransitBoard API listening on http://${HOST}:${PORT}`);
+});
+
+function shutdown(signal) {
+  console.log(`${signal} received. Closing TransitBoard API...`);
+  server.close((error) => {
+    if (error) {
+      console.error(error);
+      process.exitCode = 1;
+    }
+  });
+}
+
+process.on("SIGINT", () => shutdown("SIGINT"));
+process.on("SIGTERM", () => shutdown("SIGTERM"));

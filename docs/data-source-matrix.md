@@ -27,3 +27,19 @@ For each candidate, record:
 ## Integration decision
 
 Do not implement a provider adapter until the official documentation and terms have been reviewed. Start with one narrow, well-documented network and region, then expand coverage. Do not expose API keys in GitHub Pages assets.
+
+
+## Research findings
+
+- GTFS and GTFS Realtime are separate static and dynamic data specifications. Realtime supports trip updates, vehicle positions, and service alerts, and is used alongside a static GTFS feed.
+- MLIT published the GTFS-JP v4 standard in March 2026.
+- ODPT describes datasets from participating railway, bus, airline, and passenger-ship operators, but access requires developer registration and an issued API key. Coverage and usage conditions must be checked per dataset.
+- The initial detailed findings and source links are recorded in [provider-research.md](provider-research.md).
+
+Official references:
+- https://gtfs.org/ja/documentation/overview/
+- https://www.gtfs.jp/developpers-guide/format-reference.html
+- https://www.gtfs.jp/developpers-guide/gtfs-realtime_guidelines.html
+- https://www.mlit.go.jp/commmmons/document/007/
+- https://www.odpt.org/overview/
+- https://developer.odpt.org/

@@ -16,3 +16,12 @@
 @media(max-width:700px){body{padding-bottom:66px}.mobile-nav{position:fixed;z-index:10;left:0;right:0;bottom:0;height:64px;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(14px);padding-bottom:env(safe-area-inset-bottom)}.mobile-nav-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#999;text-decoration:none;font:7px var(--mono);letter-spacing:.5px}.mobile-nav-link span{font:18px var(--sans)}.mobile-nav-link.active{color:#111}.footer{margin-top:35px}}
 :root[data-theme="dark"] .mobile-nav{background:rgba(17,17,17,.96)}:root[data-theme="dark"] .mobile-nav-link.active{color:#fff}
 @media(prefers-reduced-motion:no-preference){.board-panel .empty-symbol{animation:boardPulse 2.8s ease-in-out infinite}@keyframes boardPulse{0%,100%{opacity:.45}50%{opacity:1}}}
+
+/* STEP 04 — provider-neutral search results */
+.search-empty{padding:22px 16px;border:1px dashed #d7d7d3;background:#fff}
+.search-empty strong{display:block;font-size:12px;font-weight:600}
+.search-empty p{font-size:10px;line-height:1.9;color:#888;margin:7px 0 12px}
+.search-place{cursor:default}
+.search-place:hover{background:#fff;border-color:#ddd}
+:root[data-theme="dark"] .search-empty{background:#151515;border-color:#444}
+:root[data-theme="dark"] .search-place:hover{background:#151515;border-color:#444}

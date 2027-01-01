@@ -94,3 +94,14 @@ All real-time status, schedule, vehicle position, fare, gate and platform inform
 - Missing credentials return `disconnected`; upstream failures return `unavailable` or `error`. No unavailable or unknown state is converted to normal operation.
 - Added API tests for disconnected behavior and request validation. Tests have not yet been executed in this environment.
 - No provider key, selected operator feed, live data, or public backend deployment is configured. Frontend-to-API integration remains pending deployment and dataset/terms validation.
+
+
+## STEP 14 — Kawasaki / Tokyu operator expansion
+
+- TRAIN timetable view now includes an official-reference section for Tokyu Den-en-toshi Line, with the 27-station route list and Tokyu's official station timetable page.
+- BUS now has a dedicated operator workspace for Kawasaki City Bus and Tokyu Bus.
+- Added official operator search links and ODPT catalog links for each bus operator.
+- Documented that Kawasaki City Bus GTFS/GTFS-JP is listed with January 2027 calendar data and requires developer-site registration; its Basic License and specific terms must be reviewed.
+- Documented that Tokyu Bus has route, stop, bus timetable, and stop timetable JSON datasets under the Basic License plus specific terms.
+- Documented that Tokyu Railway station timetable is marked Challenge 2026 limited; no timetable values are copied.
+- No API keys, GTFS archives, JSON schedule values, or realtime feeds have been added. Operator cards clearly show that TransitBoard's own data is not connected.

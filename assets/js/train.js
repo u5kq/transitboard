@@ -30,7 +30,7 @@ return panel("JR南武線｜時刻表","今回は南武線本線のみ。南武�
 function operations(){return panel("運行情報","遅延・運転見合わせ・運休・平常など、事業者発表に基づく情報です。",'<div class="train-status-legend"><span>● 平常</span><span>● 遅延</span><span>● 運転見合わせ</span><span>● 運休</span><span>● 情報不明</span></div>'+pending("運行情報"))+'<p class="train-footnote">情報不明は「平常」を意味しません。対象路線、発表時刻、取得時刻、情報提供元を区別します。</p>';}
 function trains(){return panel("列車情報","列車番号・列車種別・行先・現在位置・到着予測を確認します。",'<div class="train-filter"><label>列車番号・列車名<input placeholder="列車名または番号" disabled></label><label>路線<select disabled><option>路線を選択</option></select></label><label>運行状態<select disabled><option>すべて</option></select></label></div>'+pending("列車・位置情報"))+'<p class="train-footnote">列車位置・到着予測は対応事業者が提供する場合のみ表示します。位置情報の更新間隔と精度も明示します。</p>';}
 function currentCalendar(){const d=new Date();const day=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",weekday:"short"}).format(d);return day==="Sat"||day==="Sun"?"weekend":"weekday";}
-function parsePdfTimes(text){const matches=[...text.matchAll(/(?<!\\d)([0-2]?\\d)[:：]([0-5]\\d)(?!\\d)/g)];const seen=new Set();return matches.map(m=>String(Number(m[1])).padStart(2,"0")+":"+m[2]).filter(t=>{if(seen.has(t))return false;seen.add(t);return true;}).sort((a,b)=>a.localeCompare(b));}
+function parsePdfTimes(text){const matches=[...text.matchAll(/(?<!\d)([0-2]?\d)[:：]([0-5]\d)(?!\d)/g)];const seen=new Set();return matches.map(m=>String(Number(m[1])).padStart(2,"0")+":"+m[2]).filter(t=>{if(seen.has(t))return false;seen.add(t);return true;}).sort((a,b)=>a.localeCompare(b));}
 async function importTimetablePdf(file){
 const status=document.querySelector("#pdf-import-status"),preview=document.querySelector("#pdf-import-preview");
 if(!status||!preview)return;
@@ -42,6 +42,7 @@ if(!window.pdfjsLib){status.textContent="PDF解析ライブラリを読み込め
 status.textContent="PDFの文字情報を解析しています…";
 try{
 const bytes=await file.arrayBuffer();
+window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const task=window.pdfjsLib.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,useSystemFonts:false});
 const pdf=await task.promise;
 if(pdf.numPages>100)throw new Error("ページ数が上限（100ページ）を超えています。");
@@ -49,7 +50,7 @@ let fullText="";
 for(let n=1;n<=pdf.numPages;n++){
 const page=await pdf.getPage(n),content=await page.getTextContent();
 const items=content.items.filter(x=>typeof x.str==="string"&&x.str.trim());
-fullText+="\\n"+items.map(x=>x.str).join(" ");
+fullText+="\n"+items.map(x=>x.str).join(" ");
 }
 if(fullText.trim().length<20)throw new Error("文字情報を十分に取得できません。画像だけのPDFには対応していません。");
 const times=parsePdfTimes(fullText);

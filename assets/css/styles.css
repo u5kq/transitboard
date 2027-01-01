@@ -25,3 +25,11 @@
 .search-place:hover{background:#fff;border-color:#ddd}
 :root[data-theme="dark"] .search-empty{background:#151515;border-color:#444}
 :root[data-theme="dark"] .search-place:hover{background:#151515;border-color:#444}
+
+/* STEP 05 — search interface integration */
+.search-filter-row{display:flex;align-items:center;gap:14px;margin-top:13px}
+.search-filter-row label{font:8px var(--mono);letter-spacing:1px;color:#888;white-space:nowrap}
+.search-filter-row select{min-width:0;max-width:260px;padding:9px 12px;border:1px solid #ddd;background:#fff;color:#111;font:11px var(--sans)}
+.search-filter-row select:focus{outline:1px solid #777;outline-offset:2px}
+:root[data-theme="dark"] .search-filter-row select{background:#111;color:#f2f2f2;border-color:#444}
+@media(max-width:700px){.search-filter-row{align-items:flex-start;flex-direction:column;gap:8px}.search-filter-row select{width:100%;max-width:none}}
